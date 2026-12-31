@@ -1,1 +1,10 @@
-Nothing should be ignored since only a Python source file (`app/bot/handlers.py`) was modified and no build artifacts, dependencies, or temporary files were included in the changes.
+.DS_Store
+Thumbs.db
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+build/
+dist/
+*.egg-info/

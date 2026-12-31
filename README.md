@@ -1,59 +1,42 @@
-# Telegram Currency Converter Bot
+![Конвертер валют](docs/cover.svg)
 
-A Telegram bot that provides currency conversion with near-real-time updates, provider failover, watch alerts, and optional history storage.
+# Конвертер валют
 
-## Features
-- Background rate updates every `UPDATE_INTERVAL_SECONDS` (default 60).
-- Redis cache for rate snapshots and health info.
-- Provider failover with circuit breaker.
-- Commands: `/rate`, `/convert`, `/status`, `/base`, `/precision`, `/watch`, `/watchlist`, `/unwatch`, `/currencies`, `/history`.
-- Optional Postgres history storage (requires `asyncpg`).
+Telegram-бот для пересчёта валют и уведомлений об изменении курсов с резервными источниками данных.
 
-## Environment variables
-| Variable | Description | Default |
-| --- | --- | --- |
-| `BOT_TOKEN` | Telegram bot token | **required** |
-| `REDIS_URL` | Redis connection string | `redis://redis:6379/0` |
-| `PROVIDER_URL` | Provider A endpoint | `https://api.example.com/latest` |
-| `RATES_API_KEY` | Provider A API key | empty |
-| `UPDATE_INTERVAL_SECONDS` | Background update interval | `60` |
-| `DEFAULT_BASE` | Default base currency | `USD` |
-| `MAX_STALENESS_SECONDS` | Staleness warning threshold | `3600` |
-| `WATCH_COOLDOWN_SECONDS` | Watch notification cooldown | `300` |
-| `RATE_LIMIT_SECONDS` | Per-chat command rate limit | `2` |
-| `ENABLE_HISTORY` | Enable Postgres history | `false` |
-| `POSTGRES_DSN` | Postgres connection string | empty |
+[Исходный код](app/main.py) · [Скачать ZIP](https://github.com/nikita8334750/telegram-currency-bot/archive/refs/heads/main.zip) · [Каталог проектов](https://github.com/nikita8334750/project-lab)
 
-## Running locally
-```bash
-export BOT_TOKEN=your_token
-export RATES_API_KEY=your_key
-export PROVIDER_URL=https://api.example.com/latest
+## Что можно спросить у бота
 
-docker-compose up --build
+| Команда | Результат |
+| --- | --- |
+| `/rate EUR USD` | Курс выбранной пары |
+| `/convert 100 USD EUR` | Пересчёт суммы |
+| `/watch USD EUR 2%` | Подписка на изменение курса |
+| `/watchlist` | Активные уведомления |
+| `/status` | Состояние источников данных |
+
+## Локальный запуск
+
+Создайте файл `.env` рядом с [docker-compose.yml](docker-compose.yml). Заполните значения своими данными и оставьте файл локально.
+
+```dotenv
+BOT_TOKEN=
+PROVIDER_URL=
+RATES_API_KEY=
+ENABLE_HISTORY=false
 ```
 
-To enable history:
-```bash
-export ENABLE_HISTORY=true
-export POSTGRES_DSN=postgresql://bot:bot@postgres:5432/rates
+Токен выдаёт [BotFather](https://t.me/BotFather). Для `PROVIDER_URL` укажите реальный адрес источника. [Основной адаптер](app/providers/near_real_time.py) передаёт параметр `base` и токен Bearer, а в ответе ожидает объект `rates` и поле `as_of` или `date`. Адрес на example.com в конфигурации служит примером.
 
-docker-compose --profile history up --build
+```bash
+docker compose up --build
 ```
 
-## Commands
-- `/rate EURUSD` or `/rate EUR USD`
-- `/convert 100 usd eur`
-- `/status`
-- `/base USD`
-- `/precision 2|4|6`
-- `/watch USD EUR 1.1` or `/watch USD EUR 2%`
-- `/watchlist`
-- `/unwatch <id>`
-- `/currencies`
-- `/history USD EUR 24h`
+Redis хранит снимки курсов. Для истории задайте `ENABLE_HISTORY=true` и `POSTGRES_DSN`, затем запустите `docker compose --profile history up --build`. Стандартная конфигурация рассчитана на локальную разработку.
 
-## Tests
-```bash
-pytest
-```
+## Дополнительные материалы
+
+[Тесты](tests) · [Выбор поставщика](app/services/provider_manager.py) · [Переменные окружения](app/config.py)
+
+Ветка [experiments/analytics](https://github.com/nikita8334750/telegram-currency-bot/tree/experiments/analytics) содержит экспериментальные модули аналитики, [docs/modules](https://github.com/nikita8334750/telegram-currency-bot/tree/docs/modules) — подробные описания компонентов. В [legacy/initial](https://github.com/nikita8334750/telegram-currency-bot/tree/legacy/initial) сохранена ранняя версия с синтаксической ошибкой в `handlers.py`. Для запуска используйте `main`.

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="180" viewBox="0 0 1040 180" role="img" aria-label="Currency watch">
+<rect width="1040" height="180" rx="18" fill="#101c30"/>
+<g font-family="Verdana, sans-serif">
+<text x="48" y="61" fill="#6de5a1" font-size="18" letter-spacing="3">PYTHON · REDIS · DOCKER</text>
+<text x="46" y="126" fill="#f7faff" font-size="50" font-weight="bold">Currency watch</text>
+</g>
+<path d="M0 80L45 52 74 65 126 24 166 44 204 22 246 35 290 5 M264 5H290V30 M0 95L65 76 115 83 185 57 222 69 290 40" transform="translate(682 40)" stroke="#6de5a1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
