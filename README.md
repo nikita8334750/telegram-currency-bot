@@ -6,6 +6,17 @@ Telegram-бот для пересчёта валют и уведомлений �
 
 [Исходный код](app/main.py) · [Скачать ZIP](https://github.com/nikita8334750/telegram-currency-bot/archive/refs/heads/main.zip) · [Каталог проектов](https://github.com/nikita8334750/project-lab)
 
+[![CI](https://github.com/nikita8334750/telegram-currency-bot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nikita8334750/telegram-currency-bot/actions/workflows/ci.yml) · [MIT](LICENSE) · [Релизы](https://github.com/nikita8334750/telegram-currency-bot/releases)
+
+## Как это работает
+
+```mermaid
+flowchart LR
+    A["Запрос"] --> B["снимок курсов в Redis"] --> C["пересчёт"] --> D["ответ"]
+```
+
+Для проверки отправьте `/convert 100 USD EUR`. Результат зависит от курса в последнем снимке. Состояние источников видно по команде `/status`.
+
 ## Что можно спросить у бота
 
 | Команда | Результат |
